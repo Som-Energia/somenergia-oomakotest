@@ -27,7 +27,7 @@
     es_20 = data['tarifa_acces'] == '2.0TD'
     indexada = data['mode_facturacio'] == 'index'
     periodes_energia = [('P1', 'Punta'), ('P2', 'Pla' if ca else 'Llano'), ('P3', 'Vall' if ca else 'Valle')] if es_20 else [('P{}'.format(i), 'P{}'.format(i)) for i in range(1, 7)]
-    periodes_potencia = [('P1', 'Punta'), ('P2', 'Vall' if ca else 'Valle')]
+    periodes_potencia = [('P1', 'Punta'), ('P2', 'Vall' if ca else 'Valle')] if es_20 else [('P{}'.format(i), 'P{}'.format(i)) for i in range(1, 7)]
 %>
 
 <%def name="taula_preus(antics, nous, antics_imp, nous_imp, periodes, ca)">
@@ -146,7 +146,7 @@ ${plantilla_header}
 
 % if ca:
     % if indexada:
-      <p>L’1 de gener modificarem els preus de la <strong>tarifa 2.0TD indexada</strong> (la que tens ara contractada).</p>
+      <p>L’1 de gener modificarem els preus de la <strong>tarifa ${data['tarifa_acces']} indexada</strong> (la que tens ara contractada).</p>
       <p>En concret, variarà el preu de la potència, ja que hi hem augmentat lleugerament el marge per a la viabilitat de la cooperativa.</p>
     % else:
       % if es_20:
@@ -165,7 +165,7 @@ ${plantilla_header}
     <p>A continuació tens una taula amb els nous preus (vigents a partir de l’1 de gener del 2027), i una comparació amb els preus actuals (fins a 31 de desembre del 2026) de la tarifa que tens contractada. Els impostos aplicats són l’${data['impostos_str']}, i l’impost elèctric del 5,11%.</p>
 % else:
     % if indexada:
-      <p>El 1 de enero modificaremos los precios de la <strong>tarifa indexada 2.0TD</strong> (la que tienes contratada actualmente).</p>
+      <p>El 1 de enero modificaremos los precios de la <strong>tarifa indexada ${data['tarifa_acces']}</strong> (la que tienes contratada actualmente).</p>
       <p>En concreto, variará el precio de la potencia, puesto que hemos aumentado ligeramente el margen para la viabilidad de la cooperativa.</p>
     % else:
       % if es_20:
@@ -189,9 +189,9 @@ ${plantilla_header}
     <p><strong>${'Preu del terme d’energia (en euros/kWh)' if ca else 'Precio del término de energía (en euros/kWh)'}</strong></p>
     ${taula_preus(data['preus_antics']['te'], data['preus_nous']['te'], data['preus_antics_imp']['te'], data['preus_nous_imp']['te'], periodes_energia, ca)}
 % else:
-    <h2>Tarifa indexada 2.0TD</h2>
+    <h2>Tarifa indexada ${data['tarifa_acces']}</h2>
 % endif
-% if es_20:
+% if es_20 or indexada:
     <br/>
     <p><strong>${'Preu del terme de potència (en euros/kW a l’any)' if ca else 'Precio del término de potencia (en euros/kW al año)'}</strong></p>
     ${taula_preus(data['preus_antics']['tp'], data['preus_nous']['tp'], data['preus_antics_imp']['tp'], data['preus_nous_imp']['tp'], periodes_potencia, ca)}
@@ -241,12 +241,12 @@ ${taula_estimacio(data, ca)}
 % if ca:
     <p>Tingues en compte que això són estimacions aproximades, i que els imports finals <strong>dependran de circumstàncies</strong> que no podem preveure, com per exemple els horaris i l’ús d’energia que finalment facis, altres variacions de preus durant l’any, o canvis que hi pugui haver al mercat elèctric.</p>
     % if indexada:
-      <p>Com sempre, pots trobar la informació, els preus i la fórmula de la tarifa indexada al nostre web, <a target="_blank" href="https://www.somenergia.coop/ca/tarifes-llum/domestic-indexada">apartat tarifa indexada</a>, i al <a target="_blank" href="https://ca.support.somenergia.coop/category/1359-les-tarifes-indexades">Centre d’Ajuda</a>.</p>
+      <p>Com sempre, pots trobar la informació, els preus i la fórmula de la tarifa indexada al nostre web, <a target="_blank" href="https://www.somenergia.coop/ca/tarifes-llum/${'domestic' if es_20 else 'empresa'}-indexada">apartat tarifa indexada</a>, i al <a target="_blank" href="https://ca.support.somenergia.coop/category/1359-les-tarifes-indexades">Centre d’Ajuda</a>.</p>
     % endif
 % else:
     <p>Ten en cuenta que esto son estimaciones aproximadas, y que los importes finales <strong>dependerán de circunstancias</strong> que no podemos prever, como por ejemplo los horarios y el uso de energía que finalmente hagas, otras variaciones de precios durante el año, o cambios que puedan producirse en el mercado eléctrico.</p>
     % if indexada:
-      <p>Como siempre, puedes encontrar la información, precios y fórmula de la tarifa indexada en nuestra web, <a target="_blank" href="https://www.somenergia.coop/es/tarifas-luz/domestico-indexada">apartado tarifa indexada</a>, o en el <a target="_blank" href="https://es.support.somenergia.coop/category/1361-las-tarifas-indexadas">Centro de ayuda</a>.</p>
+      <p>Como siempre, puedes encontrar la información, precios y fórmula de la tarifa indexada en nuestra web, <a target="_blank" href="https://www.somenergia.coop/es/tarifas-luz/${'domestico' if es_20 else 'empresa'}-indexada">apartado tarifa indexada</a>, o en el <a target="_blank" href="https://es.support.somenergia.coop/category/1361-las-tarifas-indexadas">Centro de ayuda</a>.</p>
     % endif
 % endif
 
