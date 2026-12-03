@@ -6,27 +6,15 @@ def render(text_to_render, object_):
 
 t_obj = object.pool.get('poweremail.templates')
 md_obj = object.pool.get('ir.model.data')
-template_header_id = md_obj.get_object_reference(object._cr, object._uid, 'som_poweremail_common_templates', 'common_template_header')[1]
-template_footer_id = md_obj.get_object_reference(object._cr, object._uid, 'som_poweremail_common_templates', 'common_template_footer')[1]
+template_header_id = md_obj.get_object_reference(object._cr, object._uid, 'som_poweremail_common_templates', 'common_template_header_v2')[1]
+template_footer_id = md_obj.get_object_reference(object._cr, object._uid, 'som_poweremail_common_templates', 'common_template_footer_v2')[1]
 plantilla_header = render(t_obj.read(object._cr, object._uid, [template_header_id], ['def_body_text'])[0]['def_body_text'], object)
 plantilla_footer = render(t_obj.read(object._cr, object._uid, [template_footer_id], ['def_body_text'])[0]['def_body_text'], object)
 end_date = object.end_date
 formatted_date = end_date[8:10] + '/' + end_date[5:7] + '/' + end_date[0:4]
 %>
-<div>${plantilla_header}</div>
-<table class="email-wrapper" role="presentation" width="100%" cellspacing="0" cellpadding="0">
-<tbody><tr><td align="center">
-<table class="email-content" role="presentation" width="100%" cellspacing="0" cellpadding="0">
-<tbody><tr><td class="email-masthead">
-<table class="header" role="presentation" width="570" cellspacing="0" cellpadding="0" align="center">
-<tbody><tr>
-<th align="right"><span style="font-weight: 400;"><img style="height: 85px;" src="https://i1.wp.com/blog.somenergia.coop/wp-content/uploads/2014/08/gravatar.png" alt="SOM Energia"></span></th>
-<th class="sublogo sublogo-bold" align="left"><span style="font-weight: 400;">GURB</span></th>
-</tr></tbody></table>
-</td></tr>
-<tr><td class="email-body" width="570">
-<table class="email-body_inner" role="presentation" width="570" cellspacing="0" cellpadding="0" align="center">
-<tbody><tr><td class="content-cell">
+${plantilla_header}
+<h1>GURB</h1>
 <p class="f-fallback" style="line-height: 1.5;"><br>Hola, ${object.partner_id.name},</p>
 % if object.partner_id.lang == 'ca_ES':
 <p class="f-fallback" style="line-height: 1.5;">T’informem que la baixa del servei GURB s’ha fet efectiva a data ${formatted_date}.</p>
@@ -44,7 +32,4 @@ formatted_date = end_date[8:10] + '/' + end_date[5:7] + '/' + end_date[0:4]
 <p>Equipo de Som Energia</p>
 % endif
 <p><a href="http://www.somenergia.coop"><span style="color: #000000;">www.somenergia.coop</span></a></p>
-</td></tr></tbody></table>
-</td></tr></tbody></table>
-</td></tr></tbody></table>
-<div>${plantilla_footer}</div>
+${plantilla_footer}
