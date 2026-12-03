@@ -1,0 +1,7 @@
+to: ${object.partner_id.address[0].email}
+subject_translations:
+  ca_ES: 'Baixa del procés GURB ${object.gurb_cau_id.gurb_group_id.name} pel CUPS ${object.cups_id.name} - Som Energia'
+  es_ES: 'Baja del proceso GURB ${object.gurb_cau_id.gurb_group_id.name} por el CUPS ${object.cups_id.name} - Som Energia'
+subject: "${u'Baixa del procés' if object.partner_id.lang == 'ca_ES' else u'Baja del proceso'} GURB ${object.gurb_cau_id.gurb_group_id.name} ${'pel' if object.partner_id.lang == 'ca_ES' else 'por el'} CUPS ${object.cups_id.name} - Som Energia"
+bcc: ''
+lang: ${object.partner_id.lang}
