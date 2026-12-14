@@ -1,0 +1,8 @@
+lang: ${object.polissa_id.titular.lang}
+cc: false
+bcc: support.17062.b8d9f4469fa4d856@helpscout.net
+to: ${object.polissa_id.titular.www_email}, ${object.polissa_id.direccio_notificacio.email}
+subject_translations:
+  ca_ES: "[CORREU INFORMATIU] Renovació anual del contracte ${object.polissa_id.name} i actualització del marge a partir de l’1 de gener."
+  es_ES: "Renovación anual del contrato ${object.polissa_id.name} y actualización del margen a partir del 1 de enero"
+subject: "[CORREU INFORMATIU] Renovació anual del contracte ${object.polissa_id.name} i actualització del marge a partir de l’1 de gener. / Renovación anual del contrato ${object.polissa_id.name} y actualización del margen a partir del 1 de enero"
