@@ -721,6 +721,13 @@
 #    altaNou_es: 361288
 #    tarifa30TD: 302901
 #
+incidenciesM103:
+  template: input/correu-incidenciesM103.mako
+  model: giscedata.switching
+  poweremailId: som_switching.email_m103_incidencies
+  # Esborrany: afegir casos M1-03 reals abans de validar contra l'ERP.
+  cases: {}
+
 # acceptacioM102:
 #   template: input/correu-acceptacioM102.mako
 #   model: giscedata.switching
