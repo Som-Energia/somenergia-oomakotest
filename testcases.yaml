@@ -1769,4 +1769,10 @@ impagamentTargeta:
 #    ca:
 #    es:
 
+gurbDeactivation:
+  template: input/correu-gurbDeactivation.mako
+  model: som.gurb.cups
+  poweremailId: som_gurb.email_gurb_deactivation
+  cases: {}
+
 # vim: et ts=2 sw=2
