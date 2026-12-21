@@ -1,0 +1,9 @@
+lang: ${object.cups_polissa_id.titular.lang}
+to: ${object.cups_polissa_id.titular.www_email}
+cc: <% mail = '{}'.format(object.cups_polissa_id.administradora.www_email if object.cups_polissa_id.administradora else '') %> ${mail}
+bcc: support.17062.b8d9f4469fa4d856@helpscout.net,${object.cups_polissa_id.direccio_notificacio.email}
+subject: "${u'Comunicació respecte a la sol·licitud de modificació de contracte' if object.cups_polissa_id.titular.lang == 'ca_ES' else u'Comunicación respecto a la solicitud de modificación del contrato'} ${object.cups_polissa_id.name} - Som Energia"
+subject_translations:
+  ca_ES: 'Comunicació respecte a la sol·licitud de modificació de contracte ${object.cups_polissa_id.name} - Som Energia'
+  es_ES: 'Comunicación respecto a la solicitud de modificación del contrato ${object.cups_polissa_id.name} - Som Energia'
+  en_US: 'Comunicación respecto a la solicitud de modificación del contrato ${object.cups_polissa_id.name} - Som Energia'
