@@ -199,7 +199,7 @@ ${plantilla_footer}
 
 <%def name="pot_tar_cat()">
     <p>
-        La sol·licitud de la <font color="green"><strong> modificació contractual ha estat ACTIVADA</strong></font>, amb data ${date_activacio}.
+        La sol·licitud de la <font color="green"><strong> modificació contractual amb codi de sol·licitud ${object.codi_sollicitud} ha estat ACTIVADA</strong></font>, amb data ${date_activacio}.
     </p>
 
     <p>
@@ -317,7 +317,7 @@ ${plantilla_footer}
 
 <%def name="pot_gen_cat()">
     <p>
-        La sol·licitud de la modificació contractual ha estat ACTIVADA, amb data ${date_activacio}.
+        La sol·licitud de la modificació contractual amb codi de sol·licitud ${object.codi_sollicitud} ha estat ACTIVADA, amb data ${date_activacio}.
     </p>
     <p>
         Les condicions contractuals actuals del teu contracte amb Som Energia són:
@@ -354,7 +354,7 @@ ${plantilla_footer}
 
 <%def name="pot_gen_es()">
     <p>
-        La solicitud de la modificación contractual ha sido ACTIVADA con fecha ${date_activacio}.
+        La solicitud de la modificación contractual con código de solicitud ${object.codi_sollicitud} ha sido ACTIVADA con fecha ${date_activacio}.
     </p>
     <p>
         Las condiciones contractuales actuales de tu contrato con Som Energia son:
@@ -391,7 +391,7 @@ ${plantilla_footer}
 
 <%def name="pot_tar_es()">
     <p>
-        La solicitud de  <font color="green"><strong>la modificación contractual ha sido ACTIVADA</strong></font> con fecha ${date_activacio}.
+        La solicitud de  <font color="green"><strong>la modificación contractual con código de solicitud ${object.codi_sollicitud} ha sido ACTIVADA</strong></font> con fecha ${date_activacio}.
     </p>
     <p>
         Las <b>condiciones contractuales actuales</b> de tu contrato con Som Energia son:<br>
