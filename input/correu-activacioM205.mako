@@ -170,7 +170,7 @@ ${plantilla_footer}
 
 <%def name="pot_gen_ca()">
     <p>
-        En data ${date_activacio}, <font color="green"><strong>s’ha activat la modificació contractual</strong></font> tramitada unilateralment per part de la distribuïdora.
+        En data ${date_activacio}, <font color="green"><strong>s’ha activat la modificació contractual amb codi de sol·licitud ${object.codi_sollicitud}</strong></font> tramitada unilateralment per part de la distribuïdora.
     </p>
     <p>
         Les <b>condicions contractuals actuals</b> del teu contracte amb Som Energia són:
@@ -218,7 +218,7 @@ ${plantilla_footer}
 
 <%def name="pot_gen_es()">
     <p>
-        Con fecha  ${date_activacio}, se ha activado la modificación contractual tramitada unilateralmente por parte de la distribuidora.
+        Con fecha  ${date_activacio}, se ha activado la modificación contractual con código de solicitud ${object.codi_sollicitud} tramitada unilateralmente por parte de la distribuidora.
     </p>
     <p>
         Las  <b>condiciones contractuales actuales</b> de tu contrato con Som Energia son:

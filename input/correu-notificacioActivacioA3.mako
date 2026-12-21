@@ -77,9 +77,9 @@ ${plantilla_header}
 </table>
 <p><br>Hola${nom_titular},<br></p>
 % if object.cups_polissa_id.mode_facturacio == "index":
-<p>Ens plau comunicar-te que el procés d'alta de subministrament ha finalitzat, <strong>el contracte està activat amb Som Energia</strong> des del ${data_activacio}. En aquest sentit, t’adjuntem les condicions generals, específiques i particulars resultants després dels tràmits amb la companyia distribuïdora.</p>
+<p>Ens plau comunicar-te que el procés d'alta de subministrament amb codi ${object.codi_sollicitud} ha finalitzat, <strong>el contracte està activat amb Som Energia</strong> des del ${data_activacio}. En aquest sentit, t’adjuntem les condicions generals, específiques i particulars resultants després dels tràmits amb la companyia distribuïdora.</p>
 % else:
-<p>Ens plau comunicar-te que el procés d'alta de subministrament ha finalitzat, <strong>el contracte està activat amb Som Energia</strong> des del ${data_activacio}. En aquest sentit, t’adjuntem les condicions generals i particulars resultants després dels tràmits amb la companyia distribuïdora.</p>
+<p>Ens plau comunicar-te que el procés d'alta de subministrament amb codi ${object.codi_sollicitud} ha finalitzat, <strong>el contracte està activat amb Som Energia</strong> des del ${data_activacio}. En aquest sentit, t’adjuntem les condicions generals i particulars resultants després dels tràmits amb la companyia distribuïdora.</p>
 % endif
 <p>Per a qualsevol consulta o aclariment, aquestes són les teves dades:</p>
 <ul>
@@ -123,9 +123,9 @@ ${plantilla_header}
   </table>
 <p><br>Hola${nom_titular},<br></p>
 % if object.cups_polissa_id.mode_facturacio == "index":
-<p>Nos complace informarte que el proceso de alta de suministro ha finalizado, <strong>tu contrato con Som Energia está activado </strong> desde el ${data_activacio}. En este sentido, te adjuntamos las condiciones generales, específicas y particulares resultantes después de los trámites con la compañía distribuidora.</p>
+<p>Nos complace informarte que el proceso de alta de suministro con código ${object.codi_sollicitud} ha finalizado, <strong>tu contrato con Som Energia está activado </strong> desde el ${data_activacio}. En este sentido, te adjuntamos las condiciones generales, específicas y particulares resultantes después de los trámites con la compañía distribuidora.</p>
 % else:
-<p>Nos complace informarte que el proceso de alta de suministro ha finalizado, <strong>tu contrato con Som Energia está activado </strong> desde el ${data_activacio}. En este sentido, te adjuntamos las condiciones generales y particulares resultantes después de los trámites con la compañía distribuidora.</p>
+<p>Nos complace informarte que el proceso de alta de suministro con código ${object.codi_sollicitud} ha finalizado, <strong>tu contrato con Som Energia está activado </strong> desde el ${data_activacio}. En este sentido, te adjuntamos las condiciones generales y particulares resultantes después de los trámites con la compañía distribuidora.</p>
 % endif
 <p>Los datos del nuevo contrato son:</p>
 <ul>
